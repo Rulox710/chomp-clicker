@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0 chomps | Chomp Clicker</title>
+
+  <link rel="shortcut icon" href="img/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Cumple Clicker del Tito">
+  <meta property="og:description" content="Un clicker incremental de cumpleaños, ¿qué más podría ser, bobo?">
+  <meta property="og:image" content="https://chomp-clicker.pages.dev/public/og/preview.png">
+  <meta property="og:image:alt" content="Chomp clicker es lo máximo">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://chomp-clicker.pages.dev/">
+  <meta property="og:site_name" content="Chomp Clicker">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cumple Clicker del Tito">
+  <meta name="twitter:description" content="Un clicker incremental de cumpleaños, ¿qué más podría ser, bobo?">
+  <meta name="twitter:image" content="https://chomp-clicker.pages.dev/public/og/preview.png">
+  <meta name="twitter:image:alt" content="Chomp clicker es lo máximo">
+
+  <meta name="robots" content="noindex, nofollow">
+
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+  <header class="layout">
+    <div id="titulo">
+      <h1>Chomp clicker</h1>
+    </div>
+
+    <div id="noticias">
+      <p>Una súper noticia digna de tu atención</p>
+    </div>
+
+    <div id="reinicio">
+      <button>Reiniciar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="chomp" class="panel">
+      <h2>
+        <span id="contador">0</span> chomps
+      </h2>
+
+      <p>
+        <span id="acps">0</span> chomps por segundo
+      </p>
+
+      <p>
+        <span id="mcpc">0</span> chomps por clic
+      </p>
+
+      <button id="clicable" onclick="chompear()">
+        <img alt="Peluche de Gible" draggable="false" src="/res/img/gible.png">
+      </button>
+
+    </section>
+
+    <section id="mejoras" class="panel">
+      <h3>Mejoras</h3>
+
+      <ul class="lista">
+        <!-- eva plushies -->
+      </ul>
+    </section>
+
+    <section id="tienda" class="panel">
+      <h3>Tienda</h3>
+
+      <ul class="lista">
+        <li>
+          <button type="button" class="item" data-id="Mari">
+            <img alt="Mari" draggable="false" src="/res/img/mari-u.png">
+            <span class="item__text">
+              <span class="item__name">Mari</span>
+              <span class="item__desc">Meh: última en el tier list, no leo lloros</span>
+              <span class="item__cost">100 Chomps</span>
+            </span>
+            <span class="item__owned">70</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/js/script.js" type="module"></script>
+</body>
+
+</html>

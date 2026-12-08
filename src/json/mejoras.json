@@ -1,0 +1,41 @@
+[
+  {
+    "id": "mari",
+    "nombre": "Mari",
+    "desc": "Meh: última en el tier list, no leo lloros. Te da chomps por segundo",
+    "src": "/res/img/mari-u.png",
+    "costoBase": 15,
+    "acps": 0.2,
+    "mcpc": 0
+  },
+
+  {
+    "id": "kaworu",
+    "nombre": "Kaworu",
+    "desc": "ya estamos hablando de pesos pesados. Te da chomps al clicar",
+    "src": "/res/img/kaworu-u.png",
+    "costoBase": 75,
+    "acps": 0,
+    "mcpc": 1
+  },
+
+  {
+    "id": "asuka",
+    "nombre": "Asuka",
+    "desc": "\"No es como si quisiera rankearla o algo así\". Te da chomps por segundo y al clicar",
+    "src": "/res/img/asuka-langley.png",
+    "costoBase": 400,
+    "acps": 1,
+    "mcpc": 2
+  },
+
+  {
+    "id": "rei",
+    "nombre": "Rei",
+    "desc": "En efecto, es evangelion. Te da chomps por segundo y al clicar",
+    "src": "/res/img/rei-u.png",
+    "costoBase": 2500,
+    "acps": 8,
+    "mcpc": 0
+  }
+]

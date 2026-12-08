@@ -1,0 +1,25 @@
+{
+  "name": "chomp-clicker",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Un regalo que es un clicker incrmental de cumpleaños.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rulox710/chomp-clicker.git"
+  },
+  "author": "Raúl Nuño Valdés",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cf:dev": "pnpm run build && wrangler pages dev dist",
+    "cf:deploy": "pnpm run build && wrangler pages deploy dist --project-name=chomp-clicker --branch=main",
+    "cf:preview": "pnpm run build && wrangler pages deploy dist --project-name=chomp-clicker"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "wrangler": "^4.156.2"
+  }
+}

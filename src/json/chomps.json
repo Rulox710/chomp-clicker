@@ -1,0 +1,19 @@
+[
+  {
+    "alt": "Peluche de Gible",
+    "src": "/res/img/gible.png",
+    "maxChomps": "1000"
+  },
+
+  {
+    "alt": "Peluche de Gabite",
+    "src": "/res/img/gabite.png",
+    "maxChomps": "5000"
+  },
+
+  {
+    "alt": "Peluche de Garchomp",
+    "src": "/res/img/garchomp.png",
+    "maxChomps": "10000"
+  }
+]
