@@ -138,11 +138,11 @@ export function cambiarChomp() {
   let i = 2
   if(estado.chompis < 1000) {
     i = 0;
-    mostrarPopup({
-      titulo: "Nuevo habitante",
-      imagen: "/res/img/asuka-langley.png",
-      texto: "Asuka ha llegado al hábitat."
-    });
+    // mostrarPopup({
+    //   titulo: "Nuevo habitante",
+    //   imagen: "/res/img/asuka-langley.png",
+    //   texto: "Asuka ha llegado al hábitat."
+    // });
   }
   else if(estado.chompis < 100000) i = 1
 
