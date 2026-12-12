@@ -4,19 +4,27 @@
     "nombre": "Mari",
     "desc": "Meh: última en el tier list, no leo lloros. Te da chomps por segundo",
     "src": "/res/img/mari-u.png",
+    "lista": [
+      "/res/img/mari-u.png",
+      "/res/img/mari-e.png"
+    ],
     "costoBase": 15,
-    "acps": 0.2,
+    "acps": 0.4,
     "mcpc": 0
   },
 
   {
     "id": "kaworu",
     "nombre": "Kaworu",
-    "desc": "ya estamos hablando de pesos pesados. Te da chomps al clicar",
+    "desc": "Ya estamos hablando de pesos pesados. Te da chomps al clicar",
     "src": "/res/img/kaworu-u.png",
+    "lista": [
+      "/res/img/kaworu-u.png",
+      "/res/img/kaworu-e.png"
+    ],
     "costoBase": 75,
     "acps": 0,
-    "mcpc": 1
+    "mcpc": 0.5
   },
 
   {
@@ -24,18 +32,28 @@
     "nombre": "Asuka",
     "desc": "\"No es como si quisiera rankearla o algo así\". Te da chomps por segundo y al clicar",
     "src": "/res/img/asuka-langley.png",
+    "lista": [
+      "/res/img/asuka-langley.png",
+      "/res/img/asuka-shikinami.png",
+      "/res/img/asuka-sohryu.png"
+    ],
     "costoBase": 400,
-    "acps": 1,
-    "mcpc": 2
+    "acps": 1.5,
+    "mcpc": 1
   },
 
   {
     "id": "rei",
     "nombre": "Rei",
-    "desc": "En efecto, es evangelion. Te da chomps por segundo y al clicar",
+    "desc": "En efecto, es evangelion. Te da muchos chomps por segundo",
     "src": "/res/img/rei-u.png",
+    "lista": [
+      "/res/img/rei-u.png",
+      "/res/img/rei-e0.png",
+      "/res/img/rei-e9.png"
+    ],
     "costoBase": 2500,
-    "acps": 8,
+    "acps": 15,
     "mcpc": 0
   }
 ]

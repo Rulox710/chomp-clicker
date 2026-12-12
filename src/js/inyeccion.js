@@ -68,7 +68,3 @@ export function inyectarMejoras() {
     div.append(elemento);
   }
 }
-
-export function inyectarTiendas() {
-
-}
