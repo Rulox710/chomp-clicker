@@ -90,6 +90,33 @@ main {
   }
 }
 
+@keyframes pokemonBrillo {
+  from { filter: brightness(1) }
+  to { filter: brightness(100) }
+}
+
+@keyframes pokemonParpadeo {
+  0%, 10%, 20%, 30%, 40%, 50% {
+    filter: brightness(100);
+  }
+
+  5%, 15%, 25%, 35%, 45% {
+    filter: brightness(1);
+  }
+
+  70% {
+    filter: brightness(8);
+  }
+
+  85% {
+    filter: brightness(3);
+  }
+
+  100% {
+    filter: none;
+  }
+}
+
 #clicable {
   width: min(100%, 280px);
   aspect-ratio: 1;
@@ -112,6 +139,14 @@ main {
 
   &:active {
     animation: pulsar 0.2s forwards;
+  }
+
+  &.evolucion-a {
+    animation: pokemonBrillo 9s ease-in-out forwards;
+  }
+
+  &.evolucion-d {
+    animation: pokemonParpadeo 11s ease-out forwards;
   }
 }
 

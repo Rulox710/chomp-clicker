@@ -1,4 +1,9 @@
-export function mostrarPopup({titulo = '', imagen = '', texto = ''}) {
+/**
+ * Una función para crear un popup con un título, una imagen y un texto
+ *
+ * @param {{string, string, string}} {titulo, imagen, texto}
+ */
+export function mostrarPopup({ titulo = '', imagen = '', texto = '' }) {
 
   const overlay = document.createElement('div');
   overlay.className = 'popup-overlay';
@@ -11,10 +16,9 @@ export function mostrarPopup({titulo = '', imagen = '', texto = ''}) {
 
     <h2 class="popup-title">${titulo}</h2>
 
-    ${
-      imagen
-        ? `<img class="popup-image" src="${imagen}" alt="${titulo}">`
-        : ""
+    ${imagen
+      ? `<img class="popup-image" src="${imagen}" alt="${titulo}">`
+      : ""
     }
 
     <p class="popup-text">${texto}</p>
@@ -31,9 +35,12 @@ export function mostrarPopup({titulo = '', imagen = '', texto = ''}) {
 
   // Click fuera
   overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) {
-      cerrar();
-    }
+    setTimeout(() => {
+      if (e.target === overlay) {
+        cerrar();
+      }
+    }, 5000);
+
   });
 
   // ESC

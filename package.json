@@ -1,7 +1,7 @@
 {
   "name": "chomp-clicker",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Un regalo que es un clicker incrmental de cumpleaños.",
   "repository": {
@@ -15,8 +15,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "cf:dev": "pnpm run build && wrangler pages dev dist",
-    "cf:deploy": "pnpm run build && wrangler pages deploy dist --project-name=chomp-clicker --branch=main",
-    "cf:preview": "pnpm run build && wrangler pages deploy dist --project-name=chomp-clicker"
+    "cf:deploy": "pnpm run build && wrangler pages deploy dist --project-name=cumple-del-tito --branch=main",
+    "cf:preview": "pnpm run build && wrangler pages deploy dist --project-name=cumple-del-tito"
   },
   "devDependencies": {
     "vite": "^8.4.0",

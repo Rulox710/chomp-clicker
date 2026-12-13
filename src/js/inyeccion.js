@@ -2,6 +2,7 @@ import jsonNoticias from '/json/noticias';
 import jsonChomps from '/json/chomps';
 import jsonMejoras from '/json/mejoras';
 
+import { estado } from '/js/logica'
 import { mejorar } from './chomper';
 
 export function inyectarNoticias() {
@@ -15,9 +16,9 @@ export function inyectarNoticias() {
 
 export function inyectarChomp() {
   const chomp = document.createElement('img');
-  chomp.alt = jsonChomps[0].alt;
+  chomp.alt = jsonChomps[estado.chomperActual].alt;
   chomp.draggable = false;
-  chomp.src = jsonChomps[0].src;
+  chomp.src = jsonChomps[estado.chomperActual].src;
 
 
   let div = document.querySelector('#clicable');

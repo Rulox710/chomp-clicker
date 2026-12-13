@@ -6,12 +6,24 @@ const estadoInicial = {
   chompis: 0,
   mcpc: 1,
   acps: 0,
+  chomperActual: 0,
 
   mejoras: {
     mari: 0,
     kaworu: 0,
     asuka: 0,
     rei: 0
+  },
+
+  logros: {
+    mari: 0,
+    kaworu: 0,
+    asuka: 0,
+    rei: 0,
+    gible: 0,
+    gabite: 0,
+    garchomp: 0,
+    cumple: 0
   }
 };
 
@@ -29,6 +41,10 @@ function cargarEstado() {
       mejoras: {
         ...estadoInicial.mejoras,
         ...(datos.mejoras || {})
+      },
+      logros: {
+        ...estadoInicial.logros,
+        ...(datos.logros || {})
       }
     };
   } catch (error) {
@@ -57,9 +73,8 @@ export function itsShowTime() {
     const dt = (now - lastTick) / 1000;
     lastTick = now;
     const gain = estado.acps * dt;
-    if (gain > 0) {
-      agregarChomps(gain);
-    }
+    if (gain > 0) agregarChomps(gain);
+    document.title = `${Math.floor(estado.chompis)} chomps | Chomp Clicker`;
   }, 1000);
 
   setInterval(() => {

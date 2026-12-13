@@ -2,7 +2,7 @@
   {
     "id": "mari",
     "nombre": "Mari",
-    "desc": "Meh: última en el tier list, no leo lloros. Te da chomps por segundo",
+    "desc": "Última en el tier list, primera en productividad. No aceptamos reclamaciones ni lloros. Genera chomps automáticamente",
     "src": "/res/img/mari-u.png",
     "lista": [
       "/res/img/mari-u.png",
@@ -16,7 +16,7 @@
   {
     "id": "kaworu",
     "nombre": "Kaworu",
-    "desc": "Ya estamos hablando de pesos pesados. Te da chomps al clicar",
+    "desc": "El favorito de todos. Su amor por la humanidad es directamente proporcional a los chomps que produce. Aumenta los chomps por clic.",
     "src": "/res/img/kaworu-u.png",
     "lista": [
       "/res/img/kaworu-u.png",
@@ -30,7 +30,7 @@
   {
     "id": "asuka",
     "nombre": "Asuka",
-    "desc": "\"No es como si quisiera rankearla o algo así\". Te da chomps por segundo y al clicar",
+    "desc": "\"¡IDIOTA! ¡Haz clic más rápido!... ¿Qué? ¡Yo no estoy trabajando para ti!\". Produce chomps automáticamente y mejora tus clics. No te acostumbres.",
     "src": "/res/img/asuka-langley.png",
     "lista": [
       "/res/img/asuka-langley.png",
@@ -45,7 +45,7 @@
   {
     "id": "rei",
     "nombre": "Rei",
-    "desc": "En efecto, es evangelion. Te da muchos chomps por segundo",
+    "desc": "¿Qué es un chomp? ¿Por qué producimos chomps? No importa. Rei produce una cantidad preocupantemente elevada de chomps por segundo.",
     "src": "/res/img/rei-u.png",
     "lista": [
       "/res/img/rei-u.png",

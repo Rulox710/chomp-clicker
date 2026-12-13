@@ -3,9 +3,7 @@ import jsonChomps from '/json/chomps';
 import jsonNoticias from '/json/noticias';
 
 import { estado } from '/js/logica'
-import { mostrarPopup} from '/js/popup'
-
-let currentIndex = 0;
+import { mostrarPopup } from '/js/popup'
 
 /**
  * Le da formato a los números muy grandes
@@ -26,11 +24,15 @@ function obtenerCosto(dataId) {
   const mejora = jsonMejoras.find(m => m.id === dataId);
   const cantidad = estado.mejoras[mejora.id] || 0;
   let multiplicador = 0;
-  switch(dataId) {
+  switch (dataId) {
     case 'mari': multiplicador = 1.12;
+      break;
     case 'kaworu': multiplicador = 1.14;
+      break;
     case 'asuka': multiplicador = 1.15;
+      break;
     case 'rei': multiplicador = 1.17;
+      break;
   }
   return mejora.costoBase * Math.pow(multiplicador, cantidad);
 }
@@ -121,6 +123,41 @@ export function mejorar(dataId) {
 
   if (estado.chompis - costo >= 0) {
     estado.chompis -= costo;
+    if (estado.mejoras[dataId] === 0 && estado.logros[dataId] === 0) {
+      let info = { titulo: '', imagen: '', texto: '' };
+      switch (dataId) {
+        case 'mari':
+          info.titulo = `¡Mari ha llegado!`,
+            info.imagen = '/res/img/mari-u.png',
+            info.texto = '¡Feliz cumpleaños! ¿Qué tal si dejamos las responsabilidades para mañana y nos divertimos un poquito hoy?'
+          estado.logros.mari = 1
+          break;
+        case 'kaworu':
+          info.titulo = `¡Kaworu ha llegado!`,
+            info.imagen = '/res/img/kaworu-u.png',
+            info.texto = 'Si el amor es el primer impulso, entonces espero que este nuevo año esté lleno de motivos para sonreír. Feliz cumpleaños.'
+          estado.logros.kaworu = 1
+          break;
+        case 'asuka':
+          info.titulo = `¡Asuka ha llegado!`,
+            info.imagen = '/res/img/asuka-langley.png',
+            info.texto = 'Hmph. ¡Feliz cumpleaños, baka! ¡No creas que me tomé la molestia de venir solo para felicitarte!... Bueno, quizá un poquito.'
+          estado.logros.asuka = 1
+          break;
+        case 'rei':
+          info.titulo = `¡Rei ha llegado!`,
+            info.imagen = '/res/img/rei-u.png',
+            info.texto = 'Hoy es tu cumpleaños. He calculado que deberías sonreír al menos una vez. ¿Fanta?.'
+          estado.logros.rei = 1
+          break;
+      }
+      mostrarPopup({
+        titulo: info.titulo,
+        imagen: info.imagen,
+        texto: info.texto
+      });
+    }
+
     estado.mejoras[dataId]++;
     estado.mcpc += mejora.mcpc;
     estado.acps += mejora.acps;
@@ -133,27 +170,76 @@ export function mejorar(dataId) {
   cambiarChomp();
 }
 
-export function cambiarChomp() {
+export async function cambiarChomp() {
   const chomp = document.createElement('img');
-  let i = 2
-  if(estado.chompis < 1000) {
+  let i = 2;
+  if (estado.chompis < 1000) {
     i = 0;
-    // mostrarPopup({
-    //   titulo: "Nuevo habitante",
-    //   imagen: "/res/img/asuka-langley.png",
-    //   texto: "Asuka ha llegado al hábitat."
-    // });
+
+    if (!estado.logros.gible && !estado.chomperActual) {
+      estado.logros.gible = 1;
+      mostrarPopup({
+        titulo: '¿Gible? ¿De nuevo?',
+        imagen: '/res/img/gible.png',
+        texto: 'Guau, has involucionado a tu pokémon. ¡Eres increíble!'
+      });
+    }
   }
-  else if(estado.chompis < 100000) i = 1
+  else if (estado.chompis < 60000) {
+    i = 1;
+
+    if (estado.logros.gabite === 0) {
+      estado.logros.gabite = 1;
+      mostrarPopup({
+        titulo: 'Gabite está listo',
+        imagen: '/res/img/gabite.png',
+        texto: '¡Mira cuánto has crecido! Ya estás un paso más cerca de convertirte en una auténtica bestia. ¡Sigue así!'
+      });
+    }
+  } else if (estado.chompis < 100000) {
+    i = 2;
+
+    if (!estado.logros.garchomp) {
+      estado.logros.garchomp = 1;
+      mostrarPopup({
+        titulo: 'Gar-Gar-Garchomp',
+        imagen: '/res/img/garchomp.png',
+        texto: 'Psst... ¡Oye, tú! ¡Sí, tú! ¿Quieres ver mi Garchomp? ¡Es la criatura más impresionante después de ti!'
+      });
+    }
+  } else {
+    if (!estado.logros.omedetou) {
+      estado.logros.cumple = 1;
+      mostrarPopup({
+        titulo: 'Otanjoubi omedetou',
+        imagen: '/res/img/omedetou.gif',
+        texto: 'Se ha detectado un incremento extraordinario de felicidad en el sector. Motivo: ¡ES TU CUMPLEAÑOS! ¡FELICIDADES! (Por si no entiendes japo, arriba dice "que chingue su madre el America").'
+      });
+    }
+  }
 
   chomp.alt = jsonChomps[i].alt;
   chomp.draggable = false;
   chomp.src = jsonChomps[i].src;
 
-  if(i !== currentIndex) {
+  if (i !== estado.chomperActual) {
     const clicable = document.querySelector('#clicable');
-    clicable.replaceChild(chomp, clicable.querySelector('img'));
-    currentIndex = i
+    clicable.classList.add('evolucion-a');
+
+    function evolucion(e) {
+      if (e.animationName == 'pokemonBrillo') {
+        clicable.classList.remove('evolucion-a');
+        clicable.replaceChild(chomp, clicable.querySelector('img'));
+        clicable.classList.add('evolucion-d');
+      }
+      if (e.animationName == 'pokemonParpadeo'){
+        clicable.classList.remove('evolucion-d');
+        clicable.removeEventListener('animationed', evolucion);
+      }
+    }
+
+    clicable.addEventListener('animationend', evolucion);
+    estado.chomperActual = i
   }
 }
 
