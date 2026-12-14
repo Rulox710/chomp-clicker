@@ -1,9 +1,10 @@
 import jsonMejoras from '/json/mejoras';
 import jsonChomps from '/json/chomps';
 import jsonNoticias from '/json/noticias';
+import jsonBonos from '/json/bonos';
 
 import { estado } from '/js/logica'
-import { mostrarPopup } from '/js/popup'
+import { mostrarPopup, vocaloidPopup, textoPopup } from '/js/popup'
 
 /**
  * Le da formato a los números muy grandes
@@ -87,12 +88,14 @@ export function agregarChomps(cantidad) {
  * Función para ser llamada cuando se haga clic sobre el chompito y
  * aumenta la cantidad de chomps
  */
-export function chompear() {
-  estado.chompis += estado.mcpc;
-  mostrarChomps();
-  actualizarCP();
-  actualizarMejoras();
-  cambiarChomp();
+export function chompear(e) {
+  const ganados = estado.mcpc;
+  agregarChomps(ganados);
+  textoPopup(
+    `+${ganados}`,
+    e.clientX,
+    e.clientY
+  );
 }
 
 function renderPeluche(mejora) {
@@ -147,7 +150,7 @@ export function mejorar(dataId) {
         case 'rei':
           info.titulo = `¡Rei ha llegado!`,
             info.imagen = '/res/img/rei-u.png',
-            info.texto = 'Hoy es tu cumpleaños. He calculado que deberías sonreír al menos una vez. ¿Fanta?.'
+            info.texto = 'Hoy es tu cumpleaños. He calculado que deberías sonreír al menos una vez. ¿Fanta?'
           estado.logros.rei = 1
           break;
       }
@@ -176,7 +179,7 @@ export async function cambiarChomp() {
   if (estado.chompis < 1000) {
     i = 0;
 
-    if (!estado.logros.gible && !estado.chomperActual) {
+    if (!estado.logros.gible && estado.chomperActual) {
       estado.logros.gible = 1;
       mostrarPopup({
         titulo: '¿Gible? ¿De nuevo?',
@@ -208,7 +211,7 @@ export async function cambiarChomp() {
       });
     }
   } else {
-    if (!estado.logros.omedetou) {
+    if (!estado.logros.cumple) {
       estado.logros.cumple = 1;
       mostrarPopup({
         titulo: 'Otanjoubi omedetou',
@@ -232,7 +235,7 @@ export async function cambiarChomp() {
         clicable.replaceChild(chomp, clicable.querySelector('img'));
         clicable.classList.add('evolucion-d');
       }
-      if (e.animationName == 'pokemonParpadeo'){
+      if (e.animationName == 'pokemonParpadeo') {
         clicable.classList.remove('evolucion-d');
         clicable.removeEventListener('animationed', evolucion);
       }
@@ -270,5 +273,27 @@ export function renderHabitat() {
       img.src = mejora.lista[index];
       habitat.appendChild(img);
     }
+  }
+}
+
+export async function prepararBono() {
+  if (Math.random() < 0.89) return;
+
+  let mensaje = '¡Bono!';
+  let bono;
+
+  if(!Math.floor(Math.random() * 2)) {
+    bono = jsonBonos.teto;
+    mensaje = '+20% CPC';
+  } else {
+    bono = jsonBonos.hatsune;
+    mensaje = '+10% Chomps';
+  }
+
+  if (await vocaloidPopup(bono.src, mensaje)) {
+    estado.acps += Math.floor(estado.acps * bono.mul);
+    estado.mcpc += Math.floor(estado.mcpc * bono.mul);
+
+    agregarChomps(Math.floor(estado.chompis * bono.sum));
   }
 }

@@ -1,4 +1,4 @@
-import { agregarChomps, cambiarNoticia, renderHabitat } from '/js/chomper';
+import { agregarChomps, cambiarNoticia, renderHabitat, prepararBono } from '/js/chomper';
 
 const STORAGE_KEY = 'chomp-clicker-state';
 
@@ -76,6 +76,10 @@ export function itsShowTime() {
     if (gain > 0) agregarChomps(gain);
     document.title = `${Math.floor(estado.chompis)} chomps | Chomp Clicker`;
   }, 1000);
+
+  setInterval(() => {
+    prepararBono();
+  }, 7000);
 
   setInterval(() => {
     cambiarNoticia();

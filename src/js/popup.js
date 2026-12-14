@@ -51,3 +51,59 @@ export function mostrarPopup({ titulo = '', imagen = '', texto = '' }) {
     }
   });
 }
+
+export function vocaloidPopup(src, mensaje) {
+  return new Promise(resolve => {
+    const main = document.querySelector('main');
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.classList.add('vocaloid');
+
+    let resuelto = false;
+
+    img.onload = () => {
+      const x = Math.random() * (main.clientWidth - img.width);
+      const y = Math.random() * (main.clientHeight - img.height);
+
+      img.style.left = `${x}px`;
+      img.style.top = `${y}px`;
+    };
+
+    const finalizar = resultado => {
+      if (resuelto) return;
+
+      resuelto = true;
+      img.remove();
+      resolve(resultado);
+    };
+
+    img.addEventListener('click', (e) => {
+      img.style.animation = 'none';
+      textoPopup(mensaje, e.clientX, e.clientY);
+      finalizar(true);
+    });
+
+    img.addEventListener('animationend', () => {
+      finalizar(false);
+    });
+
+    main.appendChild(img);
+  });
+}
+
+export function textoPopup(texto, x, y) {
+  const p = document.createElement('p');
+
+  p.textContent = texto;
+  p.classList.add('popup-notificacion');
+
+  p.style.left = `${x}px`;
+  p.style.top = `${y}px`;
+
+  document.body.appendChild(p);
+
+  p.addEventListener('animationend', () => {
+    p.remove();
+  });
+}

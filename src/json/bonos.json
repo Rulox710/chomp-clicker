@@ -1,0 +1,13 @@
+{
+  "teto": {
+    "src": "/res/img/teto.png",
+    "mul": 0.2,
+    "sum": 0
+  },
+
+  "hatsune": {
+    "src": "/res/img/miku.png",
+    "mul": 0,
+    "sum": 0.1
+  }
+}

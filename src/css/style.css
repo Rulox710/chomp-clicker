@@ -37,11 +37,11 @@ body {
   gap: 1rem;
   padding: 1rem;
   align-items: start;
-  min-height: 100px;
+  min-height: 110px;
 }
 
 header {
-  min-height: fit-content;
+  /* min-height: fit-content; */
   align-items: center !important;
   justify-items: center;
   gap: 1rem !important;
@@ -66,6 +66,7 @@ header {
 }
 
 main {
+  position: relative;
   height: 85vh;
 }
 
@@ -115,6 +116,71 @@ main {
   100% {
     filter: none;
   }
+}
+
+@keyframes vocaloidSplash {
+  0% {
+    transform: scale(0.1);
+    opacity: 0.01;
+  }
+
+  20% {
+    transform: scale(0.2);
+    opacity: 0.2;
+  }
+
+  40% {
+    transform: scale(0.4);
+    opacity: 0.4;
+  }
+
+  60% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+
+  80% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  10% {
+    transform: scale(0.05);
+    opacity: 0.1;
+  }
+
+  30% {
+    transform: scale(0.15);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(0.35);
+    opacity: 0.5;
+  }
+
+  70% {
+    transform: scale(0.55);
+    opacity: 0.7;
+  }
+
+  90% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+}
+
+.vocaloid {
+  position: absolute;
+  width: 100px;
+  animation: vocaloidSplash 20s linear 0s 2 alternate;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 #clicable {
@@ -287,6 +353,31 @@ main {
 
 .popup-text {
   line-height: 1.5;
+}
+
+
+.popup-notificacion {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 0 4px #000;
+
+  animation: popupTexto 1s ease-out forwards;
+}
+
+@keyframes popupTexto {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100px);
+  }
 }
 
 @media (max-width: 860px) {
