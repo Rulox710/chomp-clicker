@@ -91,11 +91,36 @@ export function agregarChomps(cantidad) {
 export function chompear(e) {
   const ganados = estado.mcpc;
   agregarChomps(ganados);
+
+  let audio;
+  switch (estado.chomperActual) {
+    case 0:
+      audio = new Audio('/res/sound/gible.mp3');
+      break;
+    case 1:
+      audio = new Audio('/res/sound/gabite.weba');
+      break;
+    case 2:
+      audio = new Audio('/res/sound/garchomp.weba');
+      break;
+  }
+  audio.volume = 0.2;
+  audio.play();
+
   textoPopup(
     `+${ganados}`,
     e.clientX,
     e.clientY
   );
+
+  if (!estado.logros.veloz && document.querySelectorAll('.popup-notificacion').length > 10) {
+    estado.logros.veloz = 1;
+    mostrarPopup({
+      titulo: 'Alto ahí velocista',
+      imagen: '/res/img/veloz.jpg',
+      texto: 'No vayas a romperte una pierna que ya eres más viejo que ayer.'
+    });
+  }
 }
 
 function renderPeluche(mejora) {
@@ -144,7 +169,7 @@ export function mejorar(dataId) {
         case 'asuka':
           info.titulo = `¡Asuka ha llegado!`,
             info.imagen = '/res/img/asuka-langley.png',
-            info.texto = 'Hmph. ¡Feliz cumpleaños, baka! ¡No creas que me tomé la molestia de venir solo para felicitarte!... Bueno, quizá un poquito.'
+            info.texto = 'Hmph. ¡Feliz cumpleaños, idiota! ¡No creas que me tomé la molestia de venir solo para felicitarte!... Bueno, quizá un poquito.'
           estado.logros.asuka = 1
           break;
         case 'rei':
@@ -173,6 +198,8 @@ export function mejorar(dataId) {
   cambiarChomp();
 }
 
+const evoAudio = new Audio('/res/sound/evo.weba');
+evoAudio.volume = 0.3;
 export async function cambiarChomp() {
   const chomp = document.createElement('img');
   let i = 2;
@@ -229,6 +256,11 @@ export async function cambiarChomp() {
     const clicable = document.querySelector('#clicable');
     clicable.classList.add('evolucion-a');
 
+    if (evoAudio.ended || evoAudio.currentTime === 0) {
+      evoAudio.currentTime = 0;
+      evoAudio.play();
+    }
+
     function evolucion(e) {
       if (e.animationName == 'pokemonBrillo') {
         clicable.classList.remove('evolucion-a');
@@ -276,24 +308,55 @@ export function renderHabitat() {
   }
 }
 
+const tetoAudio = new Audio('/res/sound/teto.weba');
+tetoAudio.loop = true;
+const mikuAudio = new Audio('/res/sound/miku.weba');
+mikuAudio.loop = true;
 export async function prepararBono() {
-  if (Math.random() < 0.89) return;
+  if (Math.random() < 0.93) return;
 
   let mensaje = '¡Bono!';
   let bono;
+  let audio;
+  const selection = !Math.floor(Math.random() * 2)
 
-  if(!Math.floor(Math.random() * 2)) {
+  if (selection) {
     bono = jsonBonos.teto;
     mensaje = '+20% CPC';
+    audio = tetoAudio;
   } else {
     bono = jsonBonos.hatsune;
     mensaje = '+10% Chomps';
+    audio = mikuAudio;
   }
+  audio.currentTime = 0;
+  audio.play();
 
-  if (await vocaloidPopup(bono.src, mensaje)) {
-    estado.acps += Math.floor(estado.acps * bono.mul);
-    estado.mcpc += Math.floor(estado.mcpc * bono.mul);
+  try {
+    if (await vocaloidPopup(bono.src, mensaje)) {
+      if (!estado.logros.teto && selection) {
+        estado.logros.teto = 1;
+        mostrarPopup({
+          titulo: 'Poootetotetoteto',
+          imagen: '/res/img/teto.png',
+          texto: '¡Cuidado!, no te vaya a plastar una roca gigante. Le pasó a un primo.'
+        });
+      } else if (!estado.logros.miku && selection) {
+        estado.logros.miku = 1;
+        mostrarPopup({
+          titulo: 'Mikudayo',
+          imagen: '/res/img/miku.png',
+          texto: 'arattatta yaribidabirin raba rittan rindan renradou maba ribbabba baribbari bariri ribiribi risuten rendadou'
+        });
+      }
 
-    agregarChomps(Math.floor(estado.chompis * bono.sum));
+      estado.acps += Math.floor(estado.acps * bono.mul);
+      estado.mcpc += Math.floor(estado.mcpc * bono.mul);
+
+      agregarChomps(Math.floor(estado.chompis * bono.sum));
+    }
+  } finally {
+    audio.pause();
+    audio.currentTime = 0;
   }
 }

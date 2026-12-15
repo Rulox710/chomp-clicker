@@ -16,10 +16,13 @@ const estadoInicial = {
   },
 
   logros: {
+    veloz: 0,
     mari: 0,
     kaworu: 0,
     asuka: 0,
     rei: 0,
+    teto: 0,
+    miku: 0,
     gible: 0,
     gabite: 0,
     garchomp: 0,
