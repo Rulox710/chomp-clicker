@@ -98,7 +98,7 @@ export function chompear(e) {
       audio = new Audio('/res/sound/gible.mp3');
       break;
     case 1:
-      audio = new Audio('/res/sound/gabite.weba');
+      audio = new Audio('/res/sound/gabite.m4a');
       break;
     case 2:
       audio = new Audio('/res/sound/garchomp.weba');
